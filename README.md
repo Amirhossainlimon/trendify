@@ -1,16 +1,14 @@
-# trendify
+## 🚀 Live Demo
 
-A new Flutter project.
+Try Trendify online:
 
-## Getting Started
+🌐 **Web Demo:**  
+https://jovial-kangaroo-bd465b.netlify.app
 
-This project is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+## 📱 Download APK
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Download and install the latest Android version:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+📦 **APK v1.0.0:**  
+https://github.com/Amirhossainlimon/trendify/releases/tag/v1.0.0
