@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 
 import '../controllers/cart_controller.dart';
-import '../controllers/order_controller.dart';
+import 'payment_screen.dart';
 
 
 
@@ -23,30 +23,33 @@ class CheckoutScreen extends StatelessWidget {
     Get.find<CartController>();
 
 
-    final orderController =
-    Get.find<OrderController>();
-
-
 
     return Scaffold(
 
 
+
       appBar:AppBar(
 
-        title:
-        const Text(
-            "Checkout"
+
+        title:const Text(
+
+          "Checkout",
+
         ),
 
+
       ),
+
+
+
 
 
 
       body:Padding(
 
 
-        padding:
-        const EdgeInsets.all(16),
+        padding:const EdgeInsets.all(16),
+
 
 
 
@@ -54,8 +57,12 @@ class CheckoutScreen extends StatelessWidget {
 
 
 
+
           crossAxisAlignment:
+
           CrossAxisAlignment.start,
+
+
 
 
 
@@ -63,26 +70,36 @@ class CheckoutScreen extends StatelessWidget {
 
 
 
+
+
             const Text(
+
 
               "Order Summary",
 
-              style:
-              TextStyle(
+
+              style:TextStyle(
+
 
                 fontSize:24,
 
-                fontWeight:
-                FontWeight.bold,
+
+                fontWeight:FontWeight.bold,
+
 
               ),
+
 
             ),
 
 
 
 
+
+
             const SizedBox(height:20),
+
+
 
 
 
@@ -91,60 +108,91 @@ class CheckoutScreen extends StatelessWidget {
             Expanded(
 
 
-              child:
-              ListView.builder(
+
+              child:ListView.builder(
+
 
 
                 itemCount:
+
                 cartController.cartItems.length,
+
 
 
 
                 itemBuilder:(context,index){
 
 
+
+
+
                   final item =
+
                   cartController.cartItems[index];
 
 
 
-                  return ListTile(
 
 
 
-                    title:
-                    Text(
+                  return Card(
 
-                      item.product.title,
 
-                      maxLines:1,
 
-                      overflow:
-                      TextOverflow.ellipsis,
+                    child:ListTile(
+
+
+
+                      title:Text(
+
+
+
+                        item.product.title,
+
+
+                        maxLines:1,
+
+
+                        overflow:TextOverflow.ellipsis,
+
+
+                      ),
+
+
+
+
+
+                      trailing:Text(
+
+
+                        "\$${item.totalPrice}",
+
+
+                      ),
+
+
+
 
                     ),
 
-
-
-                    trailing:
-                    Text(
-
-                      "\$${item.totalPrice}",
-
-                    ),
 
 
 
                   );
 
 
+
+
                 },
+
 
 
               ),
 
 
+
             ),
+
 
 
 
@@ -152,49 +200,79 @@ class CheckoutScreen extends StatelessWidget {
 
             Row(
 
+
+
               mainAxisAlignment:
+
               MainAxisAlignment.spaceBetween,
+
+
+
 
 
               children:[
 
 
 
+
+
                 const Text(
+
 
                   "Total",
 
-                  style:
-                  TextStyle(
+
+                  style:TextStyle(
+
 
                     fontSize:22,
 
-                    fontWeight:
-                    FontWeight.bold,
+
+                    fontWeight:FontWeight.bold,
+
 
                   ),
 
+
                 ),
+
+
+
 
 
 
                 Text(
 
+
+
                   "\$${cartController.totalAmount}",
 
-                  style:
-                  const TextStyle(
+
+
+                  style:const TextStyle(
+
+
 
                     fontSize:22,
 
-                    fontWeight:
-                    FontWeight.bold,
+
+
+                    fontWeight:FontWeight.bold,
+
+
 
                     color:Colors.green,
 
+
+
                   ),
 
+
+
                 ),
+
+
+
 
 
 
@@ -202,7 +280,9 @@ class CheckoutScreen extends StatelessWidget {
 
 
 
+
             ),
+
 
 
 
@@ -214,19 +294,24 @@ class CheckoutScreen extends StatelessWidget {
 
 
 
+
             SizedBox(
 
 
-              width:
-              double.infinity,
+
+              width:double.infinity,
+
 
 
               height:55,
 
 
 
-              child:
-              ElevatedButton(
+
+
+
+              child:ElevatedButton(
+
 
 
 
@@ -234,9 +319,25 @@ class CheckoutScreen extends StatelessWidget {
 
 
 
-                  orderController.placeOrder(
 
-                      cartController.totalAmount
+
+                  Get.to(
+
+
+
+                        ()=>PaymentScreen(
+
+
+
+                      amount:
+
+                      cartController.totalAmount,
+
+
+
+                    ),
+
+
 
                   );
 
@@ -244,43 +345,58 @@ class CheckoutScreen extends StatelessWidget {
 
 
 
-                  cartController.cartItems.clear();
-
-
-
-                  Get.back();
-
-
-
                 },
 
 
 
+
+
+
                 style:
+
                 ElevatedButton.styleFrom(
 
+
+
                   backgroundColor:
+
                   Colors.black,
+
+
 
                 ),
 
 
 
-                child:
-                const Text(
 
-                  "Place Order",
 
-                  style:
-                  TextStyle(
+
+                child:const Text(
+
+
+
+                  "Continue Payment",
+
+
+
+                  style:TextStyle(
+
+
 
                     color:Colors.white,
 
+
+
                     fontSize:18,
+
+
 
                   ),
 
+
+
                 ),
+
 
 
 
@@ -288,7 +404,12 @@ class CheckoutScreen extends StatelessWidget {
 
 
 
+
+
             )
+
+
+
 
 
 
@@ -296,11 +417,14 @@ class CheckoutScreen extends StatelessWidget {
 
 
 
+
         ),
 
 
 
+
       ),
+
 
 
 
@@ -309,6 +433,7 @@ class CheckoutScreen extends StatelessWidget {
 
 
   }
+
 
 
 }

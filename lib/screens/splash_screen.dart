@@ -147,53 +147,26 @@ class _SplashScreenState extends State<SplashScreen>
 
 
     Future.delayed(
-
-
       const Duration(seconds:3),
-
 
           (){
 
-
-
         if(AuthService.isLoggedIn()){
 
-
-
           Get.offNamed(
-
-
               AppRoutes.home
-
-
           );
 
-
-
-        }
-
-        else{
-
-
+        }else{
 
           Get.offNamed(
-
-
               AppRoutes.login
-
-
           );
 
-
-
         }
-
-
 
 
       },
-
-
     );
 
 

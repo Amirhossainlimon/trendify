@@ -7,10 +7,14 @@ import '../core/routes/app_routes.dart';
 
 
 
+
+
 class ProfileScreen extends StatelessWidget {
 
 
   const ProfileScreen({super.key});
+
+
 
 
 
@@ -24,14 +28,27 @@ class ProfileScreen extends StatelessWidget {
 
 
 
+
     return Scaffold(
+
 
 
       appBar:AppBar(
 
-        title:const Text("Profile"),
+
+
+        title:
+
+        const Text(
+
+          "Profile",
+
+        ),
+
+
 
       ),
+
 
 
 
@@ -39,7 +56,12 @@ class ProfileScreen extends StatelessWidget {
       body:Padding(
 
 
-        padding:const EdgeInsets.all(20),
+
+        padding:
+
+        const EdgeInsets.all(20),
+
+
 
 
 
@@ -52,19 +74,35 @@ class ProfileScreen extends StatelessWidget {
 
 
 
+
+
             const CircleAvatar(
+
+
 
               radius:45,
 
+
+
               child:Icon(
+
+
 
                 Icons.person,
 
+
+
                 size:50,
+
+
 
               ),
 
+
+
             ),
+
+
 
 
 
@@ -76,19 +114,36 @@ class ProfileScreen extends StatelessWidget {
 
 
 
+
             Text(
+
+
 
               user?["name"] ?? "User",
 
-              style:const TextStyle(
+
+
+              style:
+
+              const TextStyle(
+
+
 
                 fontSize:24,
 
+
+
                 fontWeight:FontWeight.bold,
+
+
 
               ),
 
+
+
             ),
+
+
 
 
 
@@ -100,9 +155,14 @@ class ProfileScreen extends StatelessWidget {
 
 
 
+
             Text(
 
+
+
               user?["email"] ?? "",
+
+
 
             ),
 
@@ -110,7 +170,158 @@ class ProfileScreen extends StatelessWidget {
 
 
 
-            const SizedBox(height:40),
+
+
+            const SizedBox(height:30),
+
+
+
+
+
+
+
+
+            // My Orders Button
+
+            ListTile(
+
+
+
+              shape:
+
+              RoundedRectangleBorder(
+
+
+
+                borderRadius:
+
+                BorderRadius.circular(12),
+
+
+
+              ),
+
+
+
+
+              tileColor:
+
+              Colors.grey.shade100,
+
+
+
+
+
+              leading:
+
+              const Icon(
+
+
+
+                Icons.shopping_bag_outlined,
+
+
+
+                size:30,
+
+
+
+              ),
+
+
+
+
+
+
+              title:
+
+              const Text(
+
+
+
+                "My Orders",
+
+
+
+                style:
+
+                TextStyle(
+
+
+
+                  fontWeight:
+
+                  FontWeight.bold,
+
+
+
+                  fontSize:16,
+
+
+
+                ),
+
+
+
+              ),
+
+
+
+
+
+              trailing:
+
+              const Icon(
+
+
+
+                Icons.arrow_forward_ios,
+
+
+
+                size:18,
+
+
+
+              ),
+
+
+
+
+
+              onTap:(){
+
+
+
+                Get.toNamed(
+
+
+
+                  AppRoutes.orders,
+
+
+
+                );
+
+
+
+              },
+
+
+
+
+
+            ),
+
+
+
+
+
+
+
+            const SizedBox(height:20),
+
+
 
 
 
@@ -119,9 +330,17 @@ class ProfileScreen extends StatelessWidget {
 
             SizedBox(
 
-              width:double.infinity,
+
+
+              width:
+
+              double.infinity,
+
+
 
               height:50,
+
+
 
 
 
@@ -133,15 +352,25 @@ class ProfileScreen extends StatelessWidget {
 
 
 
+
+
                   AuthService.logout();
+
+
 
 
 
                   Get.offAllNamed(
 
-                      AppRoutes.login
+
+
+                    AppRoutes.login,
+
+
 
                   );
+
+
 
 
 
@@ -149,9 +378,51 @@ class ProfileScreen extends StatelessWidget {
 
 
 
-                child:const Text(
+
+
+                style:
+
+                ElevatedButton.styleFrom(
+
+
+
+                  backgroundColor:
+
+                  Colors.black,
+
+
+
+                ),
+
+
+
+
+
+                child:
+
+                const Text(
+
+
 
                   "Logout",
+
+
+
+                  style:
+
+                  TextStyle(
+
+
+
+                    color:
+
+                    Colors.white,
+
+
+
+                  ),
+
+
 
                 ),
 
@@ -167,10 +438,13 @@ class ProfileScreen extends StatelessWidget {
 
 
 
+
           ],
 
 
+
         ),
+
 
 
       ),
@@ -182,6 +456,7 @@ class ProfileScreen extends StatelessWidget {
 
 
   }
+
 
 
 }

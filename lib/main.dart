@@ -8,6 +8,11 @@ import 'core/routes/app_pages.dart';
 import 'core/routes/app_routes.dart';
 
 
+import 'models/order_model.dart';
+
+
+
+
 
 void main() async {
 
@@ -16,17 +21,46 @@ void main() async {
 
 
 
-  // Initialize Hive
 
   await Hive.initFlutter();
 
 
 
-  // Open Boxes
 
-  await Hive.openBox("cartBox");
 
-  await Hive.openBox("userBox");
+  // Register Adapter safely
+
+  if(!Hive.isAdapterRegistered(0)){
+
+    Hive.registerAdapter(
+      OrderModelAdapter(),
+    );
+
+  }
+
+
+
+
+
+
+  // Open Hive Boxes
+
+  await Hive.openBox(
+    "cartBox",
+  );
+
+
+  await Hive.openBox(
+    "userBox",
+  );
+
+
+  await Hive.openBox(
+    "orderBox",
+  );
+
+
+
 
 
 
@@ -37,7 +71,11 @@ void main() async {
   );
 
 
+
 }
+
+
+
 
 
 
@@ -48,6 +86,8 @@ class TrendifyApp extends StatelessWidget {
 
 
   const TrendifyApp({super.key});
+
+
 
 
 
@@ -70,37 +110,28 @@ class TrendifyApp extends StatelessWidget {
 
 
       theme:
-
       AppTheme.lightTheme,
 
 
 
-
       darkTheme:
-
       AppTheme.darkTheme,
 
 
 
-
       themeMode:
-
       ThemeMode.light,
 
 
 
 
-
       initialRoute:
-
       AppRoutes.splash,
 
 
 
 
-
       getPages:
-
       AppPages.routes,
 
 
@@ -109,6 +140,7 @@ class TrendifyApp extends StatelessWidget {
 
 
   }
+
 
 
 }

@@ -11,38 +11,27 @@ class AuthService {
   static void signup({
 
     required String name,
-
     required String email,
-
     required String password,
 
   }){
 
 
-    box.put(
+    box.put("user", {
 
-      "user",
+      "name": name,
 
-      {
+      "email": email,
 
-        "name": name,
+      "password": password,
 
-        "email": email,
-
-        "password": password,
-
-      },
-
-    );
+    });
 
 
 
     box.put(
-
       "loggedIn",
-
       true,
-
     );
 
 
@@ -66,12 +55,24 @@ class AuthService {
 
 
 
+    print("DATABASE USER: $user");
+
+    print("LOGIN EMAIL: $email");
+
+    print("LOGIN PASSWORD: $password");
+
+
+
     if(user != null){
 
 
-      if(user["email"] == email &&
+      if(user["email"].toString().trim() ==
+          email.trim()
+          &&
+          user["password"].toString().trim() ==
+              password.trim()
+      ){
 
-          user["password"] == password){
 
 
         box.put(
@@ -81,6 +82,7 @@ class AuthService {
           true,
 
         );
+
 
 
         return true;
@@ -97,7 +99,6 @@ class AuthService {
 
 
   }
-
 
 
 
@@ -123,7 +124,6 @@ class AuthService {
 
 
 
-
   static void logout(){
 
 
@@ -143,7 +143,6 @@ class AuthService {
 
 
 
-
   static Map? getUser(){
 
 
@@ -151,7 +150,6 @@ class AuthService {
 
 
   }
-
 
 
 

@@ -1,13 +1,14 @@
 import 'package:get/get.dart';
+import 'package:trendify/screens/auth/login_screen.dart';
+import 'package:trendify/screens/auth/signup_screen.dart';
 
 
+// Screens
 import '../../screens/main_screen.dart';
 import '../../screens/splash_screen.dart';
+import '../../screens/order_history_screen.dart';
 
-import '../../screens/auth/login_screen.dart';
-import '../../screens/auth/signup_screen.dart';
-
-
+// Controllers
 import '../../controllers/order_controller.dart';
 import '../../controllers/user_controller.dart';
 import '../../controllers/product_controller.dart';
@@ -22,6 +23,7 @@ import 'app_routes.dart';
 
 
 class AppPages {
+
 
 
   static final routes = [
@@ -48,6 +50,10 @@ class AppPages {
 
 
 
+
+    // LOGIN
+
+
     GetPage(
 
 
@@ -63,6 +69,10 @@ class AppPages {
 
 
 
+
+
+
+    // SIGNUP
 
 
     GetPage(
@@ -82,6 +92,11 @@ class AppPages {
 
 
 
+
+
+    // HOME
+
+
     GetPage(
 
 
@@ -92,18 +107,7 @@ class AppPages {
 
 
 
-
       binding: BindingsBuilder((){
-
-
-
-        Get.lazyPut<WishlistController>(
-
-
-              ()=> WishlistController(),
-
-
-        );
 
 
 
@@ -121,15 +125,6 @@ class AppPages {
 
 
 
-        Get.lazyPut<OrderController>(
-
-
-              ()=> OrderController(),
-
-
-        );
-
-
 
 
 
@@ -140,6 +135,39 @@ class AppPages {
 
 
         );
+
+
+
+
+
+
+
+
+        Get.lazyPut<WishlistController>(
+
+
+              ()=> WishlistController(),
+
+
+        );
+
+
+
+
+
+
+
+
+        Get.lazyPut<OrderController>(
+
+
+              ()=> OrderController(),
+
+
+        );
+
+
+
 
 
 
@@ -157,11 +185,64 @@ class AppPages {
 
 
 
+
       }),
 
 
 
     ),
+
+
+
+
+
+
+
+
+
+
+    // ORDER HISTORY
+
+
+    GetPage(
+
+
+      name: AppRoutes.orders,
+
+
+      page: ()=> const OrderHistoryScreen(),
+
+
+
+      binding: BindingsBuilder((){
+
+
+
+
+
+        if(!Get.isRegistered<OrderController>()){
+
+
+          Get.put(
+
+            OrderController(),
+
+          );
+
+
+        }
+
+
+
+
+
+
+      }),
+
+
+
+    ),
+
 
 
 
