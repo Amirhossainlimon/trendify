@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 
-import '../controllers/user_controller.dart';
+import '../services/auth_service.dart';
+import '../core/routes/app_routes.dart';
 
 
 
@@ -18,8 +19,8 @@ class ProfileScreen extends StatelessWidget {
 
 
 
-    final controller =
-    Get.find<UserController>();
+    final user = AuthService.getUser();
+
 
 
 
@@ -28,37 +29,34 @@ class ProfileScreen extends StatelessWidget {
 
       appBar:AppBar(
 
-        title:
-        const Text(
-            "Profile"
-        ),
+        title:const Text("Profile"),
 
       ),
 
 
 
 
-      body:Obx(()=>Padding(
+      body:Padding(
 
 
-        padding:
-        const EdgeInsets.all(20),
+        padding:const EdgeInsets.all(20),
 
 
 
         child:Column(
 
 
+
           children:[
+
 
 
 
             const CircleAvatar(
 
-              radius:50,
+              radius:45,
 
-              child:
-              Icon(
+              child:Icon(
 
                 Icons.person,
 
@@ -70,28 +68,28 @@ class ProfileScreen extends StatelessWidget {
 
 
 
+
+
             const SizedBox(height:20),
+
 
 
 
 
             Text(
 
-              controller.user.value.name,
+              user?["name"] ?? "User",
 
-
-              style:
-              const TextStyle(
+              style:const TextStyle(
 
                 fontSize:24,
 
-                fontWeight:
-                FontWeight.bold,
+                fontWeight:FontWeight.bold,
 
               ),
 
-
             ),
+
 
 
 
@@ -101,24 +99,19 @@ class ProfileScreen extends StatelessWidget {
 
 
 
-            Text(
-
-              controller.user.value.email,
-
-            ),
-
-
 
             Text(
 
-              controller.user.value.phone,
+              user?["email"] ?? "",
 
             ),
 
 
 
 
-            const SizedBox(height:30),
+
+            const SizedBox(height:40),
+
 
 
 
@@ -126,204 +119,61 @@ class ProfileScreen extends StatelessWidget {
 
             SizedBox(
 
-              width:
-              double.infinity,
-
+              width:double.infinity,
 
               height:50,
 
-              child:
-              ElevatedButton(
+
+
+              child:ElevatedButton(
 
 
 
                 onPressed:(){
 
 
-                  showDialog(
 
-                    context:context,
+                  AuthService.logout();
 
 
-                    builder:(context){
 
+                  Get.offAllNamed(
 
-
-                      TextEditingController name =
-                      TextEditingController(
-
-                          text:
-                          controller.user.value.name
-
-                      );
-
-
-
-                      TextEditingController email =
-                      TextEditingController(
-
-                          text:
-                          controller.user.value.email
-
-                      );
-
-
-
-                      TextEditingController phone =
-                      TextEditingController(
-
-                          text:
-                          controller.user.value.phone
-
-                      );
-
-
-
-                      return AlertDialog(
-
-
-
-                        title:
-                        const Text(
-                            "Edit Profile"
-                        ),
-
-
-
-                        content:
-                        Column(
-
-                          mainAxisSize:
-                          MainAxisSize.min,
-
-
-                          children:[
-
-
-                            TextField(
-
-                              controller:name,
-
-                              decoration:
-                              const InputDecoration(
-
-                                  labelText:"Name"
-
-                              ),
-
-                            ),
-
-
-                            TextField(
-
-                              controller:email,
-
-                              decoration:
-                              const InputDecoration(
-
-                                  labelText:"Email"
-
-                              ),
-
-                            ),
-
-
-                            TextField(
-
-                              controller:phone,
-
-                              decoration:
-                              const InputDecoration(
-
-                                  labelText:"Phone"
-
-                              ),
-
-                            ),
-
-
-                          ],
-
-
-                        ),
-
-
-
-                        actions:[
-
-
-
-                          TextButton(
-
-                            onPressed:(){
-
-
-
-                              controller.updateUser(
-
-                                name:name.text,
-
-                                email:email.text,
-
-                                phone:phone.text,
-
-                              );
-
-
-
-                              Get.back();
-
-
-                            },
-
-
-                            child:
-                            const Text(
-                                "Save"
-                            ),
-
-                          )
-
-
-
-                        ],
-
-
-                      );
-
-
-
-                    },
+                      AppRoutes.login
 
                   );
+
 
 
                 },
 
 
 
-                child:
-                const Text(
-                    "Edit Profile"
+                child:const Text(
+
+                  "Logout",
+
                 ),
 
 
+
               ),
+
 
 
             ),
 
 
 
-          ],
 
+
+          ],
 
 
         ),
 
 
-
-      )),
+      ),
 
 
 

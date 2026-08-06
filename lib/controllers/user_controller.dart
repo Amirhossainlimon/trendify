@@ -1,53 +1,26 @@
 import 'package:get/get.dart';
-
-
 import '../models/user_model.dart';
-
+import '../services/auth_service.dart';
 
 
 class UserController extends GetxController {
 
 
-
-  Rx<UserModel> user =
-
-      UserModel(
-
-        name:"Amir",
-
-        email:"amir@example.com",
-
-        phone:"01700000000",
-
-      ).obs;
+  Rx<UserModel?> user =
+  Rx<UserModel?>(null);
 
 
 
-
-  void updateUser({
-
-    required String name,
-
-    required String email,
-
-    required String phone,
-
-  }){
+  void logout(){
 
 
-    user.value = UserModel(
+    AuthService.logout();
 
-      name:name,
-
-      email:email,
-
-      phone:phone,
-
-    );
-
+    user.value=null;
 
 
   }
+
 
 
 }

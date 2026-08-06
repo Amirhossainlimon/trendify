@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../models/product_model.dart';
+import '../services/wishlist_storage_service.dart';
 
 
 
@@ -12,36 +13,40 @@ class WishlistController extends GetxController {
 
 
 
+  @override
+  void onInit(){
+
+    loadWishlist();
+
+    super.onInit();
+
+  }
+
+
+
   void addToWishlist(ProductModel product){
 
 
     bool exists = wishlist.any(
-
-            (item)=>item.id == product.id
-
+            (item)=>item.id==product.id
     );
-
 
 
     if(!exists){
 
       wishlist.add(product);
 
+      saveWishlist();
+
 
       Get.snackbar(
-
           "Wishlist",
-
           "Added to wishlist",
-
-          snackPosition:
-          SnackPosition.BOTTOM
-
+          snackPosition: SnackPosition.BOTTOM
       );
 
 
     }
-
 
 
   }
@@ -52,13 +57,15 @@ class WishlistController extends GetxController {
 
 
     wishlist.removeWhere(
-
-            (item)=>item.id == product.id
-
+            (item)=>item.id==product.id
     );
 
 
+    saveWishlist();
+
+
   }
+
 
 
 
@@ -66,10 +73,33 @@ class WishlistController extends GetxController {
 
 
     return wishlist.any(
-
-            (item)=>item.id == product.id
-
+            (item)=>item.id==product.id
     );
+
+
+  }
+
+
+
+
+  void saveWishlist(){
+
+    WishlistStorageService.saveWishlist(
+        wishlist
+    );
+
+  }
+
+
+
+  Future<void> loadWishlist() async {
+
+
+    var data =
+    await WishlistStorageService.getWishlist();
+
+
+    wishlist.assignAll(data);
 
 
   }

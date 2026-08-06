@@ -15,12 +15,18 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
 
-  // Hive Initialize
+
+  // Initialize Hive
+
   await Hive.initFlutter();
 
 
-  // Open Local Storage
+
+  // Open Boxes
+
   await Hive.openBox("cartBox");
+
+  await Hive.openBox("userBox");
 
 
 
@@ -37,6 +43,7 @@ void main() async {
 
 
 
+
 class TrendifyApp extends StatelessWidget {
 
 
@@ -48,37 +55,52 @@ class TrendifyApp extends StatelessWidget {
   Widget build(BuildContext context) {
 
 
+
     return GetMaterialApp(
 
 
+
       debugShowCheckedModeBanner:false,
+
 
 
       title:"Trendify",
 
 
 
+
       theme:
+
       AppTheme.lightTheme,
 
 
 
+
       darkTheme:
+
       AppTheme.darkTheme,
 
 
 
+
       themeMode:
+
       ThemeMode.light,
 
 
 
+
+
       initialRoute:
+
       AppRoutes.splash,
 
 
 
+
+
       getPages:
+
       AppPages.routes,
 
 
@@ -87,7 +109,6 @@ class TrendifyApp extends StatelessWidget {
 
 
   }
-
 
 
 }

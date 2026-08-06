@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../core/routes/app_routes.dart';
+import '../services/auth_service.dart';
 
 
 
@@ -17,6 +18,8 @@ class SplashScreen extends StatefulWidget {
 
 
 }
+
+
 
 
 
@@ -38,11 +41,16 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
   @override
   void initState(){
 
 
     super.initState();
+
+
 
 
 
@@ -60,23 +68,39 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
+
     scaleAnimation = Tween<double>(
+
 
       begin:0.5,
 
+
       end:1,
+
 
     ).animate(
 
+
+
       CurvedAnimation(
+
 
         parent:controller,
 
+
         curve:Curves.easeOut,
+
 
       ),
 
+
+
     );
+
+
 
 
 
@@ -84,21 +108,32 @@ class _SplashScreenState extends State<SplashScreen>
 
     fadeAnimation = Tween<double>(
 
+
       begin:0,
+
 
       end:1,
 
+
     ).animate(
+
+
 
       CurvedAnimation(
 
+
         parent:controller,
+
 
         curve:Curves.easeIn,
 
+
       ),
 
+
+
     );
+
 
 
 
@@ -110,7 +145,9 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
     Future.delayed(
+
 
       const Duration(seconds:3),
 
@@ -118,11 +155,40 @@ class _SplashScreenState extends State<SplashScreen>
           (){
 
 
-        Get.offNamed(
 
-            AppRoutes.home
+        if(AuthService.isLoggedIn()){
 
-        );
+
+
+          Get.offNamed(
+
+
+              AppRoutes.home
+
+
+          );
+
+
+
+        }
+
+        else{
+
+
+
+          Get.offNamed(
+
+
+              AppRoutes.login
+
+
+          );
+
+
+
+        }
+
+
 
 
       },
@@ -132,7 +198,9 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
   }
+
 
 
 
@@ -157,6 +225,8 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
   @override
   Widget build(BuildContext context){
 
@@ -166,8 +236,15 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
       backgroundColor:
+
+
       Colors.black,
+
+
+
+
 
 
 
@@ -177,39 +254,62 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
         child:
+
 
         FadeTransition(
 
 
 
+
+
           opacity:
+
 
           fadeAnimation,
 
 
 
+
+
+
           child:
+
 
           ScaleTransition(
 
 
 
+
+
             scale:
+
 
             scaleAnimation,
 
 
 
+
+
+
             child:
+
 
             Column(
 
 
 
+
+
               mainAxisAlignment:
 
+
               MainAxisAlignment.center,
+
+
+
 
 
 
@@ -219,13 +319,21 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
                 RichText(
+
+
+
 
 
 
                   text:
 
+
                   const TextSpan(
+
+
+
 
 
 
@@ -233,7 +341,14 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
+
                       TextSpan(
+
+
+
 
 
 
@@ -241,30 +356,52 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
                         style:
 
+
                         TextStyle(
+
+
+
 
 
 
                           fontSize:45,
 
 
+
                           fontWeight:
+
 
                           FontWeight.bold,
 
 
+
                           color:
 
+
                           Colors.white,
+
+
+
+
 
 
                         ),
 
 
 
+
+
+
+
                       ),
+
+
+
 
 
 
@@ -273,34 +410,59 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
                         text:"ify",
+
+
+
 
 
 
                         style:
 
+
                         TextStyle(
+
+
+
 
 
 
                           fontSize:45,
 
 
+
                           fontWeight:
+
 
                           FontWeight.bold,
 
 
+
                           color:
 
+
                           Colors.orange,
+
+
+
+
 
 
                         ),
 
 
 
+
+
+
+
                       ),
+
+
+
 
 
 
@@ -309,7 +471,15 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
+
                   ),
+
+
+
+
 
 
 
@@ -319,13 +489,26 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
-                const SizedBox(height:20),
 
 
 
 
 
-                const Text(
+                SizedBox(height:20),
+
+
+
+
+
+
+
+
+
+
+                Text(
+
+
+
 
 
 
@@ -333,13 +516,21 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
                   style:
+
 
                   TextStyle(
 
 
 
+
+
+
                     color:
+
 
                     Colors.white70,
 
@@ -349,7 +540,14 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
                   ),
+
+
+
+
 
 
 
@@ -359,23 +557,43 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
-                const SizedBox(height:40),
 
 
 
 
 
-                const CircularProgressIndicator(
+                SizedBox(height:40),
+
+
+
+
+
+
+
+
+
+
+                CircularProgressIndicator(
+
+
+
 
 
 
                   color:
 
+
                   Colors.orange,
 
 
 
+
+
+
                 ),
+
+
+
 
 
 
@@ -384,7 +602,15 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
+
             ),
+
+
+
+
 
 
 
@@ -392,7 +618,15 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
+
         ),
+
+
+
+
 
 
 
@@ -400,11 +634,19 @@ class _SplashScreenState extends State<SplashScreen>
 
 
 
+
+
+
+
     );
 
 
 
+
   }
+
+
+
 
 
 
