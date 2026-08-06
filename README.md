@@ -3,7 +3,7 @@
 Try Trendify online:
 
 🌐 **Web Demo:**  
-https://jovial-kangaroo-bd465b.netlify.app
+https://meek-chimera-356c93.netlify.app
 
 
 ## 📱 Download APK
